@@ -5,4 +5,4 @@ pages_build_output_dir = "./dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "brandcarer-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "41f8844a-af39-456b-bfc8-674ab6165d3b"
