@@ -1,5 +1,6 @@
 import { ArrowUpRight, Menu, Palette, Clapperboard, Bot, CheckCircle2 } from 'lucide-react';
 import { useState } from 'react';
+import Admin from './Admin';
 
 const services = [
   { icon: Palette, name: 'BrandCarer Creative', line: 'Creative Content. Stronger Identity.', desc: 'Social media graphics, carousel posts, campaign creatives, and content planning.' },
@@ -8,6 +9,7 @@ const services = [
 ];
 
 export default function App() {
+  if (window.location.pathname === '/admin' || window.location.pathname === '/admin/') return <Admin />;
   const [menuOpen, setMenuOpen] = useState(false);
   const [status, setStatus] = useState('');
   async function submit(e: React.FormEvent<HTMLFormElement>) {
