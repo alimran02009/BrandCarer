@@ -41,3 +41,4 @@ Domain registration/renewal may cost money even when hosting is free.
 
 Admin authentication, CRUD endpoints, Turnstile verification, email notifications,
 image storage, and audit logging should be completed before public production launch.
+BrandCarer deployment update.
