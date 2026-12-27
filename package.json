@@ -1,3 +1,4 @@
+
 {
   "name": "brandcarer-website",
   "private": true,
@@ -9,16 +10,16 @@
     "preview": "vite preview"
   },
   "dependencies": {
-   "@vitejs/plugin-react": "4.7.0",
-   "vite": "6.3.5"
-    "react": "latest",
-    "react-dom": "latest",
-    "lucide-react": "latest"
+    "lucide-react": "0.468.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
   },
   "devDependencies": {
-    "typescript": "latest",
-    "@types/react": "latest",
-    "@types/react-dom": "latest",
-    "wrangler": "latest"
+    "@types/react": "19.1.8",
+    "@types/react-dom": "19.1.6",
+    "typescript": "5.8.3",
+    "wrangler": "4.177.0",
+    "@vitejs/plugin-react": "4.7.0",
+    "vite": "6.3.5"
   }
 }
