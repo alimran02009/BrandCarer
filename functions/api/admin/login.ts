@@ -15,7 +15,19 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if ((recent?.count ?? 0) >= 8) return json({ error: "Too many attempts. Try again in 15 minutes." }, 429);
 
   const allowedEmail = email === env.ADMIN_EMAIL.trim().toLowerCase();
-  const valid = allowedEmail && await verifyPassword(password, env.ADMIN_PASSWORD_HASH);
+  const hashMatches = await verifyPassword(password, env.ADMIN_PASSWORD_HASH);
+
+  // Temporary diagnostic: log booleans only; never log credentials or hashes.
+  console.info("[BrandCarer admin diagnostic]", {
+    hasDb: !!env.DB,
+    hasAdminEmail: !!env.ADMIN_EMAIL,
+    hasPasswordHash: !!env.ADMIN_PASSWORD_HASH,
+    emailMatches: allowedEmail,
+    passwordHashMatches: hashMatches,
+    hashParts: env.ADMIN_PASSWORD_HASH.split("$").length
+  });
+
+  const valid = allowedEmail && hashMatches;
   await env.DB.prepare("INSERT INTO admin_login_attempts (email, success) VALUES (?, ?)")
     .bind(email || "unknown", valid ? 1 : 0).run();
 
